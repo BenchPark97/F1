@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>F1 한눈에 보기 — 처음 보는 사람도 쉽게</title>
+  <meta name="description" content="F1(포뮬러 1)을 처음 접하는 사람을 위한 친절한 가이드. 규칙, 주말 포맷, 팀과 드라이버, 타이어, 전략, 자주 묻는 질문까지 한 페이지로 정리." />
+  <meta property="og:title" content="F1 한눈에 보기 — 처음 보는 사람도 쉽게" />
+  <meta property="og:description" content="F1(포뮬러 1)을 처음 접하는 사람을 위한 친절한 가이드." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://og-playground.vercel.app/api/og?title=F1%20%ED%95%9C%EB%88%88%EC%97%90%20%EB%B3%B4%EA%B8%B0&description=%EC%B2%98%EC%9D%8C%EB%8F%84%20%89%EA%B0%80%86%EA%B2%8C" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏎️</text></svg>">
+  <!-- Tailwind CDN (단일 파일 배포에 편의상 사용) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass { backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.35)); }
+    .prose h2 { scroll-margin-top: 6rem; }
+    .gradient-text { background: linear-gradient(90deg,#ef4444,#f97316,#eab308); -webkit-background-clip:text; background-clip:text; color: transparent; }
+    .card { transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 20px 35px rgba(0,0,0,0.08); }
+    details summary::-webkit-details-marker { display:none; }
+    details[open] .rotate { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-neutral-50 text-neutral-800">
+  <!-- Header / Nav -->
+  <header class="sticky top-0 z-30 bg-white/80 glass border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2 font-semibold">
+        <span class="text-2xl">🏎️</span>
+        <span>F1 한눈에 보기</span>
+      </a>
+      <nav class="hidden md:flex gap-6 text-sm">
+        <a href="#what" class="hover:text-red-600">F1이란?</a>
+        <a href="#weekend" class="hover:text-red-600">레이스 주말</a>
+        <a href="#car" class="hover:text-red-600">머신 & 타이어</a>
+        <a href="#strategy" class="hover:text-red-600">전략</a>
+        <a href="#teams" class="hover:text-red-600">팀 & 드라이버</a>
+        <a href="#faq" class="hover:text-red-600">FAQ</a>
+        <a href="#quiz" class="hover:text-red-600">퀴즈</a>
+        <a href="#glossary" class="hover:text-red-600">용어</a>
+      </nav>
+      <a href="#get-started" class="px-3 py-2 rounded-xl bg-black text-white text-sm">시작하기</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-red-600 via-orange-500 to-amber-400 opacity-10"></div>
+    <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+          처음 보는 사람도 <span class="gradient-text">5분 만에</span> 이해하는 <br/>F1 가이드
+        </h1>
+        <p class="mt-4 text-neutral-700">F1(포뮬러 1)은 전 세계 서킷을 돌며 가장 빠른 싱글시터 레이싱 카가 겨루는 모터스포츠의 정점입니다. 아래 섹션을 따라가며 규칙, 주말 포맷, 전략을 차근차근 익혀보세요.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#what" class="px-4 py-2 rounded-xl bg-red-600 text-white">바로 보기</a>
+          <a href="#quiz" class="px-4 py-2 rounded-xl border">퀴즈로 확인</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="card bg-white rounded-2xl p-6 shadow-sm">
+          <svg viewBox="0 0 400 220" class="w-full h-auto">
+            <!-- 간단한 F1 카 일러스트 -->
+            <rect x="20" y="150" width="60" height="15" rx="4" fill="#111"/>
+            <rect x="320" y="150" width="60" height="15" rx="4" fill="#111"/>
+            <circle cx="50" cy="165" r="20" fill="#222"/>
+            <circle cx="350" cy="165" r="20" fill="#222"/>
+            <rect x="90" y="120" width="220" height="50" rx="12" fill="#ef4444"/>
+            <rect x="180" y="100" width="60" height="25" rx="6" fill="#ef4444"/>
+            <rect x="240" y="105" width="30" height="15" rx="4" fill="#1f2937"/> 
+            <text x="200" y="200" text-anchor="middle" font-size="14" fill="#6b7280">단순화된 F1 카 개념도</text>
+          </svg>
+          <p class="text-xs text-neutral-500 mt-2">* 실제 규정과 형태는 시즌마다 조금씩 달라질 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is F1 -->
+  <section id="what" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">F1이란 무엇인가요?</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">싱글시터, 단 한 명의 드라이버</h3>
+        <p class="text-sm text-neutral-700">F1 카는 바퀴가 노출된 1인용(싱글시터) 경주차예요. 공기역학과 경량화, 파워 유닛 기술이 극한으로 집약됩니다.</p>
+      </div>
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">시즌, 그랑프리, 포인트</h3>
+        <p class="text-sm text-neutral-700">한 해에 여러 나라를 돌며 레이스(그랑프리)를 치르고, 순위에 따라 드라이버/컨스트럭터 포인트를 적립하죠.</p>
+      </div>
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">규정의 세계</h3>
+        <p class="text-sm text-neutral-700">FIA가 기술·스포츠 규정을 정합니다. 다운포스, 중량, 파워유닛, 비용 캡 등 핵심 규정은 시즌별로 조정될 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Race Weekend -->
+  <section id="weekend" class="bg-white/60 border-y">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">레이스 주말은 이렇게 흘러가요</h2>
+      <ol class="grid md:grid-cols-4 gap-6">
+        <li class="card bg-white rounded-2xl p-6 border">
+          <p class="text-xs uppercase tracking-wider text-neutral-500">금요일</p>
+          <h3 class="font-semibold mb-2">연습 주행(프리 프랙티스)</h3>
+          <p class="text-sm text-neutral-700">팀은 셋업과 타이어 데이터를 모읍니다. 서킷 적응과 롱런/숏런을 체크하죠.</p>
+        </li>
+        <li class="card bg-white rounded-2xl p-6 border">
+          <p class="text-xs uppercase tracking-wider text-neutral-500">토요일</p>
+          <h3 class="font-semibold mb-2">예선(Q1→Q3)</h3>
+          <p class="text-sm text-neutral-700">가장 빠른 랩타임으로 그리드 순서를 정합니다. 컷오프를 지나며 상위 10명이 Q3에서 폴 포지션을 다툽니다.</p>
+        </li>
+        <li class="card bg-white rounded-2xl p-6 border">
+          <p class="text-xs uppercase tracking-wider text-neutral-500">일요일</p>
+          <h3 class="font-semibold mb-2">본선 레이스</h3>
+          <p class="text-sm text-neutral-700">보통 305km 전후 거리(모나코는 예외). 가장 먼저 체커기를 받는 드라이버가 우승합니다.</p>
+        </li>
+        <li class="card bg-white rounded-2xl p-6 border">
+          <p class="text-xs uppercase tracking-wider text-neutral-500">스프린트(일부 주말)</p>
+          <h3 class="font-semibold mb-2">짧고 강한 레이스</h3>
+          <p class="text-sm text-neutral-700">일부 라운드에서는 짧은 스프린트 레이스/퀄리파잉 포맷이 포함될 수 있어요.</p>
+        </li>
+      </ol>
+      <p class="text-xs text-neutral-500 mt-4">* 포맷과 규정은 시즌마다 업데이트될 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- Car & Tyres -->
+  <section id="car" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">머신 & 타이어, 핵심 포인트</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">파워 유닛</h3>
+        <ul class="list-disc pl-5 text-sm text-neutral-700 space-y-1">
+          <li>하이브리드 터보 엔진과 에너지 회수 시스템(MGU)으로 효율과 성능을 동시에 추구.</li>
+          <li>시즌별 파워 유닛 사용 개수 제한이 있어 관리가 중요.</li>
+        </ul>
+      </div>
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">에어로다이내믹스</h3>
+        <ul class="list-disc pl-5 text-sm text-neutral-700 space-y-1">
+          <li>날개와 바닥(그라운드 이펙트)이 만들어내는 다운포스로 코너링 속도 확보.</li>
+          <li>DRS(가변 리어윙)로 직선 추월 기회 확대.</li>
+        </ul>
+      </div>
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">타이어(컴파운드)</h3>
+        <ul class="list-disc pl-5 text-sm text-neutral-700 space-y-1">
+          <li>보통 건조(소프트/미디엄/하드), 젖은 노면(인터미디엇/풀 웻)으로 구분.</li>
+          <li>본선에서는 최소 1회 타이어 교체 의무(드라이 조건) 등 전략 변수가 큽니다.</li>
+        </ul>
+      </div>
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">안전 & 피트스톱</h3>
+        <ul class="list-disc pl-5 text-sm text-neutral-700 space-y-1">
+          <li>헤일로(Halo) 등 안전 장비가 의무화.</li>
+          <li>피트스톱은 보통 2초대. 타이밍과 실수 방지가 승패를 가릅니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strategy -->
+  <section id="strategy" class="bg-white/60 border-y">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">전략, 이렇게 보면 쉬워요</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card bg-white rounded-2xl p-6 border">
+          <h3 class="font-semibold mb-2">연료 & 타이어 관리</h3>
+          <p class="text-sm text-neutral-700">페이스를 조절해 타이어를 오래 쓰거나, 반대로 빠르게 쓰고 일찍 교체하는 선택의 게임.</p>
+        </div>
+        <div class="card bg-white rounded-2xl p-6 border">
+          <h3 class="font-semibold mb-2">세이프티 카 변수</h3>
+          <p class="text-sm text-neutral-700">사고나 차 장애로 SC/버추얼SC가 나오면 저렴한 피트스톱 기회가 열립니다.</p>
+        </div>
+        <div class="card bg-white rounded-2xl p-6 border">
+          <h3 class="font-semibold mb-2">언더컷 vs 오버컷</h3>
+          <p class="text-sm text-neutral-700">먼저 들어가 새 타이어로 빠른 랩(언더컷) vs 바깥 트랙 포지션 유지 후 막판 스퍼트(오버컷).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teams & Drivers (간단 카드) -->
+  <section id="teams" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">팀 & 드라이버를 볼 때는</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">컨스트럭터(팀)</h3>
+        <p class="text-sm text-neutral-700">차 제작과 운영을 담당. 개발 리소스와 운영 전략이 성적에 직결됩니다.</p>
+      </div>
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">드라이버</h3>
+        <p class="text-sm text-neutral-700">랩타임만 빠르면 끝? 아닙니다. 타이어 관리, 레이스 크래프트, 팀 커뮤니케이션 모두 중요합니다.</p>
+      </div>
+      <div class="card bg-white rounded-2xl p-6 border">
+        <h3 class="font-semibold mb-2">챔피언십 싸움</h3>
+        <p class="text-sm text-neutral-700">드라이버/컨스트럭터 포인트가 별도로 집계되어 시즌 말에 각각의 챔피언을 가립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-white/60 border-y">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">자주 묻는 질문</h2>
+      <div class="space-y-3">
+        <details class="card bg-white rounded-2xl p-5 border group">
+          <summary class="cursor-pointer flex items-center justify-between">
+            <span class="font-semibold">F1과 F2/F3는 뭐가 달라요?</span>
+            <svg class="w-5 h-5 transition-transform rotate" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.085l3.71-3.855a.75.75 0 111.08 1.04l-4.24 4.4a.75.75 0 01-1.08 0l-4.24-4.4a.75.75 0 01.02-1.06z"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-neutral-700">머신 성능과 예산, 규정 수준이 다릅니다. F1이 최상위 카테고리예요.</p>
+        </details>
+        <details class="card bg-white rounded-2xl p-5 border group">
+          <summary class="cursor-pointer flex items-center justify-between">
+            <span class="font-semibold">DRS는 언제 쓸 수 있나요?</span>
+            <svg class="w-5 h-5 transition-transform rotate" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.085l3.71-3.855a.75.75 0 111.08 1.04l-4.24 4.4a.75.75 0 01-1.08 0l-4.24-4.4a.75.75 0 01.02-1.06z"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-neutral-700">지정된 DRS 구역에서 앞차와의 격차가 1초 이내일 때 사용 가능합니다(안전차 등 예외 존재).</p>
+        </details>
+        <details class="card bg-white rounded-2xl p-5 border group">
+          <summary class="cursor-pointer flex items-center justify-between">
+            <span class="font-semibold">포인트는 어떻게 주나요?</span>
+            <svg class="w-5 h-5 transition-transform rotate" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.085l3.71-3.855a.75.75 0 111.08 1.04l-4.24 4.4a.75.75 0 01-1.08 0l-4.24-4.4a.75.75 0 01.02-1.06z"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-neutral-700">보통 1–10위에게 차등 지급하며, 패스트랩 보너스 등 일부 가산점 규정이 존재합니다(시즌별 상이 가능).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">미니 퀴즈로 핵심 체크</h2>
+    <form id="quizForm" class="bg-white border rounded-2xl p-6 space-y-5 card">
+      <div>
+        <p class="font-medium">1) 예선에서 폴 포지션을 가리는 세션은?</p>
+        <label class="flex gap-2 mt-2 text-sm"><input type="radio" name="q1" value="Q3"/> Q3</label>
+        <label class="flex gap-2 mt-2 text-sm"><input type="radio" name="q1" value="FP3"/> FP3</label>
+      </div>
+      <div>
+        <p class="font-medium">2) DRS를 쓰려면 앞차와의 격차가…</p>
+        <label class="flex gap-2 mt-2 text-sm"><input type="radio" name="q2" value="1s"/> 1초 이내</label>
+        <label class="flex gap-2 mt-2 text-sm"><input type="radio" name="q2" value="3s"/> 3초 이내</label>
+      </div>
+      <div>
+        <p class="font-medium">3) 드라이 조건 본선에서 전략상 자주 하는 행동은?</p>
+        <label class="flex gap-2 mt-2 text-sm"><input type="radio" name="q3" value="pit"/> 최소 1회 타이어 교체</label>
+        <label class="flex gap-2 mt-2 text-sm"><input type="radio" name="q3" value="none"/> 무정차 완주</label>
+      </div>
+      <button type="submit" class="px-4 py-2 rounded-xl bg-black text-white">채점하기</button>
+      <p id="quizResult" class="text-sm text-neutral-700"></p>
+    </form>
+  </section>
+
+  <!-- Glossary -->
+  <section id="glossary" class="bg-white/60 border-y">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">간단 용어집</h2>
+      <div class="grid md:grid-cols-3 gap-4 text-sm">
+        <div class="bg-white rounded-2xl p-4 border">
+          <p class="font-semibold">폴 포지션</p>
+          <p class="text-neutral-700">예선 최상위, 레이스 출발 1번 그리드.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border">
+          <p class="font-semibold">언더컷</p>
+          <p class="text-neutral-700">먼저 피트인해 새 타이어로 빠른 랩을 만들어 추월을 노리는 전략.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border">
+          <p class="font-semibold">세이프티 카(SC)</p>
+          <p class="text-neutral-700">사고 등으로 레이스를 안전하게 재정비하는 절차.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border">
+          <p class="font-semibold">그리드 패널티</p>
+          <p class="text-neutral-700">규정 위반/부품 교체 초과 등으로 출발 위치가 뒤로 밀리는 벌칙.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border">
+          <p class="font-semibold">파워 유닛(PU)</p>
+          <p class="text-neutral-700">엔진과 하이브리드 시스템을 아우르는 동력계.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border">
+          <p class="font-semibold">DRS</p>
+          <p class="text-neutral-700">가변 리어윙. 직선에서 공기 저항을 줄여 추월 보조.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="get-started" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="bg-gradient-to-r from-neutral-900 to-neutral-700 text-white rounded-2xl p-10 md:flex items-center justify-between">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold">이 페이지를 바로 배포해 보세요</h2>
+        <p class="mt-2 text-neutral-200 text-sm">GitHub에 올리고 Vercel에 연결하면 몇 분 안에 공개할 수 있어요.</p>
+      </div>
+      <a href="#deploy" class="mt-4 md:mt-0 px-5 py-3 rounded-xl bg-white text-black">배포 가이드 보기</a>
+    </div>
+  </section>
+
+  <!-- Deploy Guide -->
+  <section id="deploy" class="bg-white/60 border-t">
+    <div class="max-w-6xl mx-auto px-4 py-16 prose prose-neutral">
+      <h2>배포 가이드 (GitHub → Vercel)</h2>
+      <ol>
+        <li><strong>이 파일을 <code>index.html</code></strong>로 저장합니다.</li>
+        <li>GitHub에 새 저장소를 만들고 이 파일을 푸시합니다.
+          <pre><code>git init
+git add index.html
+git commit -m "Add F1 intro page"
+# 원격 저장소 생성 후
+git branch -M main
+git remote add origin https://github.com/&lt;your-id&gt;/&lt;repo&gt;.git
+git push -u origin main</code></pre>
+        </li>
+        <li><strong>Vercel</strong>에 로그인 → <em>New Project</em> → GitHub 저장소 연결 → <em>Framework Preset: Other</em> 선택 → 루트에 <code>index.html</code>만 있어도 자동으로 정적 사이트로 배포됩니다.</li>
+        <li>커스텀 도메인이 있으면 <em>Settings → Domains</em>에서 연결하세요.</li>
+      </ol>
+      <p><em>Tip:</em> 정보 업데이트가 필요하면 이 파일만 수정해 커밋/푸시하면 자동 재배포됩니다.</p>
+    </div>
+  </section>
+
+  <footer class="py-10 text-center text-xs text-neutral-500">© <span id="year"></span> F1 한눈에 보기. 비공식 팬메이드 가이드.</footer>
+
+  <script>
+    // 연도 표기
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 퀴즈 채점
+    const quizForm = document.getElementById('quizForm');
+    const quizResult = document.getElementById('quizResult');
+    quizForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(quizForm);
+      const a1 = data.get('q1');
+      const a2 = data.get('q2');
+      const a3 = data.get('q3');
+      let score = 0;
+      if (a1 === 'Q3') score++;
+      if (a2 === '1s') score++;
+      if (a3 === 'pit') score++;
+      quizResult.textContent = `정답 ${score}/3점 · ${score === 3 ? '완벽해요! 🏁' : '다시 한 번 위 섹션을 훑어보세요.'}`;
+    });
+  </script>
+</body>
+</html>
